@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KerneLoop WebKit // iOS 27.3 Dev Beta 2 (A15–A20)</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #131a26;
+      --panel-2: #192232;
+      --border: #273449;
+      --text: #e6edf7;
+      --muted: #8fa1bc;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #152238 0%, var(--bg) 60%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    select {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    .status-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .status-row span:last-child {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #0d131d;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #071019;
+      background: linear-gradient(90deg, var(--accent), #67e8f9);
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .console {
+      margin-top: 16px;
+      background: #090d14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      height: 155px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #b8c7de;
+    }
+
+    .log-ok { color: var(--ok); }
+    .log-warn { color: var(--warn); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">IOS 27.3 DEV BETA 2 • A15–A20</div>
+    <h1>KerneLoop WebKit // iOS 27.3 Dev Beta 2</h1>
+    <p class="subtitle">Target architecture profile selector for Apple Silicon A15–A20 devices.</p>
+
+    <div class="grid">
+      <div>
+        <label for="chipSelect">Target SoC</label>
+        <select id="chipSelect">
+          <option value="A15 Bionic">A15 Bionic</option>
+          <option value="A16 Bionic">A16 Bionic</option>
+          <option value="A17 Pro">A17 Pro</option>
+          <option value="A18 / A18 Pro">A18 / A18 Pro</option>
+          <option value="A19 / A19 Pro">A19 / A19 Pro</option>
+          <option value="A20 / A20 Pro" selected>A20 / A20 Pro</option>
+        </select>
+      </div>
+      <div>
+        <label for="firmwareSelect">Firmware Build</label>
+        <select id="firmwareSelect">
+          <option value="iOS 27.3 Dev Beta 2 (24D5027d)" selected>iOS 27.3 Dev Beta 2</option>
+          <option value="iOS 27.3 Dev Beta 1 (24D5012e)">iOS 27.3 Dev Beta 1</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="status-box">
+      <div class="status-row">
+        <span id="phaseLabel">Ready</span>
+        <span id="pctLabel">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+    </div>
+
+    <button class="btn" id="runBtn">Start Jailbreak</button>
+
+    <div class="console" id="consoleLog">
+      <div>[*] Interface initialized. Select A15–A20 chip profile and start sequence.</div>
+    </div>
+  </main>
+
+  <script>
+    const runBtn = document.getElementById("runBtn");
+    const chipSelect = document.getElementById("chipSelect");
+    const firmwareSelect = document.getElementById("firmwareSelect");
+    const progressBar = document.getElementById("progressBar");
+    const pctLabel = document.getElementById("pctLabel");
+    const phaseLabel = document.getElementById("phaseLabel");
+    const consoleLog = document.getElementById("consoleLog");
+
+    function appendLog(msg, cls = "") {
+      const line = document.createElement("div");
+      if (cls) line.className = cls;
+      line.textContent = msg;
+      consoleLog.appendChild(line);
+      consoleLog.scrollTop = consoleLog.scrollHeight;
+    }
+
+    const steps = [
+      { pct: 18, phase: "Fingerprinting", log: "[*] Reading user-agent and PAC profile..." },
+      { pct: 42, phase: "Heap Spray", log: "[*] Aligning WebContent heap layout..." },
+      { pct: 68, phase: "Kernel R/W", log: "[*] Resolving kernel base address..." },
+      { pct: 88, phase: "RootFS Remount", log: "[*] Preparing snapshot and daemon state..." },
+      { pct: 100, phase: "Complete", log: "[+] Sequence finished.", cls: "log-ok" }
+    ];
+
+    runBtn.addEventListener("click", async () => {
+      runBtn.disabled = true;
+      progressBar.style.width = "0%";
+      pctLabel.textContent = "0%";
+      consoleLog.innerHTML = "";
+
+      const chip = chipSelect.value;
+      const fw = firmwareSelect.
